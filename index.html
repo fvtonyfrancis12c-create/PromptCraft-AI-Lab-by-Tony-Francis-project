@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>PromptCraft by Tony Francis – AI Prompt Engineering Lab</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="PromptCraft by Tony Francis – AI Prompt Engineering Lab to generate, improve, and analyze AI prompts using Google Gemini."
+  />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body data-theme="dark">
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="nav-left">
+      <div class="logo">
+        <span class="logo-accent">Prompt</span>Craft
+        <span class="logo-author">by Tony Francis</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#prompt-generator">Prompt Generator</a>
+      <a href="#prompt-improver">Prompt Improver</a>
+      <a href="#prompt-analyzer">Prompt Analyzer</a>
+      <a href="#image-prompt-builder">Image Prompt Builder</a>
+      <a href="#prompt-library">Prompt Library</a>
+      <a href="#ai-chatbot">AI Chatbot</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">
+        <span class="theme-icon theme-icon-sun">☀</span>
+        <span class="theme-icon theme-icon-moon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <h1 class="hero-title">
+          AI Prompt Engineering Lab – Generate, Improve &amp; Analyze AI Prompts.
+        </h1>
+        <p class="hero-subtitle">
+          A platform to design, test and optimize prompts for AI applications.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn btn-gradient" data-scroll-target="#prompt-generator">
+            Start Prompt Crafting
+          </button>
+          <button class="btn btn-ghost" data-scroll-target="#ai-chatbot">
+            Open AI Chatbot
+          </button>
+        </div>
+
+        <div class="hero-badges">
+          <span class="badge">Google Gemini Powered</span>
+          <span class="badge">Glassmorphism UI</span>
+          <span class="badge">Dark / Light Mode</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="glass-card hero-card">
+          <h3>PromptCraft Console</h3>
+          <p class="hero-card-label">Live Prompt Stream</p>
+          <div class="hero-stream">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+          <p class="hero-card-text" id="heroTypingText">
+            Design, iterate and optimize prompts in one unified lab.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tools Overview -->
+    <section class="tools-overview">
+      <h2 class="section-title">Prompt Engineering Toolkit</h2>
+      <p class="section-subtitle">
+        Everything you need to generate, refine and understand AI prompts – in one modern workspace.
+      </p>
+      <div class="tools-grid">
+        <div class="glass-card tool-card">
+          <h3>Prompt Generator</h3>
+          <p>Create structured prompts for any AI use case.</p>
+        </div>
+        <div class="glass-card tool-card">
+          <h3>Prompt Improver</h3>
+          <p>Refine existing prompts for clarity and performance.</p>
+        </div>
+        <div class="glass-card tool-card">
+          <h3>Prompt Analyzer</h3>
+          <p>Diagnose ambiguities, risks and missing constraints.</p>
+        </div>
+        <div class="glass-card tool-card">
+          <h3>Image Prompt Builder</h3>
+          <p>Design detailed prompts tailored for image models.</p>
+        </div>
+        <div class="glass-card tool-card">
+          <h3>Prompt Library</h3>
+          <p>Save, tag and reuse your best prompts.</p>
+        </div>
+        <div class="glass-card tool-card">
+          <h3>AI Chatbot</h3>
+          <p>Chat with Gemini for rapid prompt ideation.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Generator -->
+    <section id="prompt-generator" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">Prompt Generator</h2>
+        <p class="section-subtitle">
+          Describe your task and let Gemini craft a high‑quality prompt for you.
+        </p>
+      </div>
+      <div class="glass-card tool-layout">
+        <div class="tool-input">
+          <label for="generatorUseCase" class="field-label">Describe your use case</label>
+          <textarea
+            id="generatorUseCase"
+            class="textarea"
+            rows="5"
+            placeholder="E.g. Write a product description for an e‑commerce website selling eco‑friendly shoes..."
+          ></textarea>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="generatorTone" class="field-label">Tone</label>
+              <select id="generatorTone" class="select">
+                <option value="neutral">Neutral</option>
+                <option value="professional">Professional</option>
+                <option value="friendly">Friendly</option>
+                <option value="technical">Technical</option>
+                <option value="creative">Creative</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="generatorLength" class="field-label">Length</label>
+              <select id="generatorLength" class="select">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long / Detailed</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="generatePromptBtn" class="btn btn-gradient full-width">
+            Generate Prompt with Gemini
+          </button>
+          <p class="helper-text">
+            The generated prompt is meant to be pasted into your favorite AI model.
+          </p>
+        </div>
+        <div class="tool-output">
+          <div class="output-header">
+            <span>Generated Prompt</span>
+            <button class="btn-icon" data-copy-target="#generatorOutput">
+              Copy
+            </button>
+          </div>
+          <div id="generatorOutput" class="output-box">
+            <span class="placeholder">Your generated prompt will appear here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Improver -->
+    <section id="prompt-improver" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">Prompt Improver</h2>
+        <p class="section-subtitle">
+          Paste an existing prompt and let Gemini improve clarity, structure and outcomes.
+        </p>
+      </div>
+      <div class="glass-card tool-layout">
+        <div class="tool-input">
+          <label for="improverInput" class="field-label">Existing prompt</label>
+          <textarea
+            id="improverInput"
+            class="textarea"
+            rows="6"
+            placeholder="Paste your current prompt here..."
+          ></textarea>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="improverGoal" class="field-label">Improvement goal</label>
+              <select id="improverGoal" class="select">
+                <option value="clarity">Clarity & Conciseness</option>
+                <option value="performance">Model Performance</option>
+                <option value="safety">Safety & Guardrails</option>
+                <option value="all">All of the above</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="improvePromptBtn" class="btn btn-gradient full-width">
+            Improve Prompt with Gemini
+          </button>
+        </div>
+        <div class="tool-output">
+          <div class="output-header">
+            <span>Improved Prompt</span>
+            <button class="btn-icon" data-copy-target="#improverOutput">
+              Copy
+            </button>
+          </div>
+          <div id="improverOutput" class="output-box">
+            <span class="placeholder">Improved prompt will be shown here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Analyzer -->
+    <section id="prompt-analyzer" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">Prompt Analyzer</h2>
+        <p class="section-subtitle">
+          Understand how your prompt might behave, including risks, ambiguities and suggestions.
+        </p>
+      </div>
+      <div class="glass-card tool-layout">
+        <div class="tool-input">
+          <label for="analyzerInput" class="field-label">Prompt to analyze</label>
+          <textarea
+            id="analyzerInput"
+            class="textarea"
+            rows="6"
+            placeholder="Paste the prompt you want to analyze..."
+          ></textarea>
+
+          <button id="analyzePromptBtn" class="btn btn-gradient full-width">
+            Analyze Prompt with Gemini
+          </button>
+        </div>
+        <div class="tool-output">
+          <div class="output-header">
+            <span>Analysis</span>
+            <button class="btn-icon" data-copy-target="#analyzerOutput">
+              Copy
+            </button>
+          </div>
+          <div id="analyzerOutput" class="output-box">
+            <span class="placeholder">Prompt analysis will appear here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Image Prompt Builder -->
+    <section id="image-prompt-builder" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">Image Prompt Builder</h2>
+        <p class="section-subtitle">
+          Describe the scene, style and mood — Gemini turns it into a rich image prompt.
+        </p>
+      </div>
+      <div class="glass-card tool-layout">
+        <div class="tool-input">
+          <label for="imageScene" class="field-label">Scene / subject</label>
+          <textarea
+            id="imageScene"
+            class="textarea"
+            rows="4"
+            placeholder="E.g. A futuristic city skyline at sunset..."
+          ></textarea>
+
+          <div class="field-row">
+            <div class="field-group">
+              <label for="imageStyle" class="field-label">Style</label>
+              <select id="imageStyle" class="select">
+                <option value="photorealistic">Photorealistic</option>
+                <option value="digital art">Digital art</option>
+                <option value="3d render">3D render</option>
+                <option value="watercolor">Watercolor</option>
+                <option value="anime">Anime</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="imageMood" class="field-label">Mood</label>
+              <select id="imageMood" class="select">
+                <option value="cinematic">Cinematic</option>
+                <option value="calm">Calm</option>
+                <option value="epic">Epic</option>
+                <option value="mysterious">Mysterious</option>
+                <option value="playful">Playful</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="buildImagePromptBtn" class="btn btn-gradient full-width">
+            Build Image Prompt with Gemini
+          </button>
+        </div>
+        <div class="tool-output">
+          <div class="output-header">
+            <span>Image Model Prompt</span>
+            <button class="btn-icon" data-copy-target="#imageBuilderOutput">
+              Copy
+            </button>
+          </div>
+          <div id="imageBuilderOutput" class="output-box">
+            <span class="placeholder">Image‑optimized prompt will appear here.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompt Library -->
+    <section id="prompt-library" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">Prompt Library</h2>
+        <p class="section-subtitle">
+          Save your favorite prompts locally, tag them and reuse them anytime.
+        </p>
+      </div>
+      <div class="glass-card library-layout">
+        <div class="library-form">
+          <div class="field-row">
+            <div class="field-group">
+              <label for="libraryTitle" class="field-label">Title</label>
+              <input
+                id="libraryTitle"
+                type="text"
+                class="input"
+                placeholder="E.g. Product description – eco shoes"
+              />
+            </div>
+            <div class="field-group">
+              <label for="libraryTags" class="field-label">Tags</label>
+              <input
+                id="libraryTags"
+                type="text"
+                class="input"
+                placeholder="E.g. marketing, ecommerce, product"
+              />
+            </div>
+          </div>
+          <label for="libraryPrompt" class="field-label">Prompt</label>
+          <textarea
+            id="libraryPrompt"
+            class="textarea"
+            rows="4"
+            placeholder="Paste or write the prompt to save..."
+          ></textarea>
+          <button id="savePromptBtn" class="btn btn-gradient full-width">
+            Save Prompt to Library
+          </button>
+          <p class="helper-text">
+            Prompts are stored in your browser using localStorage.
+          </p>
+        </div>
+        <div class="library-list">
+          <div class="library-list-header">
+            <span>Saved Prompts</span>
+            <input
+              id="librarySearch"
+              class="input input-compact"
+              type="text"
+              placeholder="Search by title or tag..."
+            />
+          </div>
+          <div id="libraryItems" class="library-items">
+            <p class="placeholder">No prompts saved yet.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Chatbot -->
+    <section id="ai-chatbot" class="tool-section">
+      <div class="section-header">
+        <h2 class="section-title">AI Chatbot</h2>
+        <p class="section-subtitle">
+          Chat with an AI assistant specialized in prompt engineering, powered by Gemini.
+        </p>
+      </div>
+      <div class="glass-card chatbot-layout">
+        <div id="chatWindow" class="chat-window">
+          <div class="chat-message chat-message-ai">
+            <div class="chat-avatar">AI</div>
+            <div class="chat-bubble">
+              Hi, I’m your PromptCraft assistant. Ask me anything about designing or improving prompts.
+            </div>
+          </div>
+        </div>
+        <form id="chatForm" class="chat-input-row">
+          <input
+            id="chatInput"
+            type="text"
+            class="input chat-input"
+            placeholder="Ask for a new prompt, improvements, or analysis..."
+            autocomplete="off"
+          />
+          <button type="submit" class="btn btn-gradient chat-send-btn">
+            Send
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="contact-section">
+      <div class="glass-card contact-card">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+          Built with care by Tony Francis. Get in touch for collaborations, feedback or custom prompt engineering work.
+        </p>
+        <div class="contact-grid">
+          <div class="contact-item">
+            <span class="contact-label">Name</span>
+            <span class="contact-value">Tony Francis</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Email</span>
+            <a class="contact-value" href="mailto:tony28252@gmail.com">
+              tony28252@gmail.com
+            </a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Phone</span>
+            <a class="contact-value" href="tel:+919092359337">
+              +91 9092359337
+            </a>
+          </div>
+        </div>
+      </div>
+      <footer class="footer">
+        <span>© <span id="year"></span> PromptCraft by Tony Francis. All rights reserved.</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
